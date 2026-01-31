@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPOSI-KIA - Sistem Informasi Posyandu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">👶</div>
+                <h1 class="login-title">SIPOSI-KIA</h1>
+                <p class="login-subtitle">Sistem Informasi Posyandu Kesehatan Ibu dan Anak</p>
+            </div>
+            
+            <div id="loginAlert" class="alert alert-danger"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="loginUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Masuk Sistem</button>
+            </form>
+            
+            <p style="margin-top: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                Demo: kader/kader123 atau bidan/bidan123
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard Kader -->
+    <div class="dashboard" id="kaderDashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">👶</div>
+                    <h2 class="sidebar-title">SIPOSI-KIA</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-role">Kader Posyandu</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-page="kader-dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="kader-balita">
+                            <span class="nav-icon">👶</span>
+                            <span>Data Balita</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="kader-ibu-hamil">
+                            <span class="nav-icon">🤰</span>
+                            <span>Data Ibu Hamil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="kader-penimbangan">
+                            <span class="nav-icon">⚖️</span>
+                            <span>Penimbangan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="kader-imunisasi">
+                            <span class="nav-icon">💉</span>
+                            <span>Imunisasi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="kader-laporan">
+                            <span class="nav-icon">📄</span>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <button class="btn btn-logout" id="kaderLogout">
+                    <span>🚪</span> Keluar
+                </button>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="kader-dashboard">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Ringkasan data kegiatan Posyandu</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👶</div>
+                        <div class="stat-value" id="totalBalita">0</div>
+                        <div class="stat-label">Total Balita</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🤰</div>
+                        <div class="stat-value" id="totalIbuHamil">0</div>
+                        <div class="stat-label">Total Ibu Hamil</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⚖️</div>
+                        <div class="stat-value" id="totalPenimbangan">0</div>
+                        <div class="stat-label">Penimbangan Bulan Ini</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💉</div>
+                        <div class="stat-value" id="totalImunisasi">0</div>
+                        <div class="stat-label">Imunisasi Bulan Ini</div>
+                    </div>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Penimbangan Terbaru</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Balita</th>
+                                    <th>Berat (kg)</th>
+                                    <th>Tinggi (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardPenimbanganList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Balita Section -->
+            <section class="content-section" id="kader-balita">
+                <div class="page-header">
+                    <h1 class="page-title">Data Balita</h1>
+                    <p class="page-subtitle">Kelola data balita terdaftar</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Balita</h2>
+                        <button class="btn btn-secondary" id="btnTambahBalita">➕ Tambah Balita</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama Balita</th>
+                                    <th>Tanggal Lahir</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>Nama Ibu</th>
+                                    <th>No. WA</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="balitaList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Ibu Hamil Section -->
+            <section class="content-section" id="kader-ibu-hamil">
+                <div class="page-header">
+                    <h1 class="page-title">Data Ibu Hamil</h1>
+                    <p class="page-subtitle">Kelola data ibu hamil terdaftar</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Ibu Hamil</h2>
+                        <button class="btn btn-secondary" id="btnTambahIbuHamil">➕ Tambah Ibu Hamil</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama Ibu</th>
+                                    <th>Umur</th>
+                                    <th>Usia Kehamilan (minggu)</th>
+                                    <th>No. WA</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ibuHamilList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Penimbangan Section -->
+            <section class="content-section" id="kader-penimbangan">
+                <div class="page-header">
+                    <h1 class="page-title">Data Penimbangan</h1>
+                    <p class="page-subtitle">Kelola data penimbangan balita</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Penimbangan</h2>
+                        <button class="btn btn-secondary" id="btnTambahPenimbangan">➕ Tambah Data Penimbangan</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Balita</th>
+                                    <th>Berat Badan (kg)</th>
+                                    <th>Tinggi Badan (cm)</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="penimbanganList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Imunisasi Section -->
+            <section class="content-section" id="kader-imunisasi">
+                <div class="page-header">
+                    <h1 class="page-title">Data Imunisasi</h1>
+                    <p class="page-subtitle">Kelola data imunisasi balita</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Imunisasi</h2>
+                        <button class="btn btn-secondary" id="btnTambahImunisasi">➕ Tambah Data Imunisasi</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Balita</th>
+                                    <th>Jenis Imunisasi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="imunisasiList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Laporan Section -->
+            <section class="content-section" id="kader-laporan">
+                <div class="page-header">
+                    <h1 class="page-title">Laporan Posyandu</h1>
+                    <p class="page-subtitle">Generate dan cetak laporan kegiatan</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Laporan</h2>
+                        <button class="btn btn-secondary" id="btnBuatLaporan">📝 Buat Laporan Baru</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bulan</th>
+                                    <th>Tahun</th>
+                                    <th>Status Validasi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laporanList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Dashboard Bidan -->
+    <div class="dashboard" id="bidanDashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">👶</div>
+                    <h2 class="sidebar-title">SIPOSI-KIA</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-name" id="bidanUserName">Bidan</div>
+                    <div class="user-role">Bidan</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-page="bidan-dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="bidan-balita">
+                            <span class="nav-icon">👶</span>
+                            <span>Data Balita</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="bidan-ibu-hamil">
+                            <span class="nav-icon">🤰</span>
+                            <span>Data Ibu Hamil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="bidan-validasi">
+                            <span class="nav-icon">✅</span>
+                            <span>Validasi Imunisasi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="bidan-laporan">
+                            <span class="nav-icon">📄</span>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <button class="btn btn-logout" id="bidanLogout">
+                    <span>🚪</span> Keluar
+                </button>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="bidan-dashboard">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard Bidan</h1>
+                    <p class="page-subtitle">Monitor kegiatan dan validasi data Posyandu</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👶</div>
+                        <div class="stat-value" id="bidanTotalBalita">0</div>
+                        <div class="stat-label">Total Balita</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🤰</div>
+                        <div class="stat-value" id="bidanTotalIbuHamil">0</div>
+                        <div class="stat-label">Total Ibu Hamil</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-value" id="bidanPendingValidasi">0</div>
+                        <div class="stat-label">Menunggu Validasi</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="bidanTervalidasi">0</div>
+                        <div class="stat-label">Tervalidasi Bulan Ini</div>
+                    </div>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Imunisasi Menunggu Validasi</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Balita</th>
+                                    <th>Jenis Imunisasi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bidanDashboardValidasiList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Balita Section (Read Only) -->
+            <section class="content-section" id="bidan-balita">
+                <div class="page-header">
+                    <h1 class="page-title">Data Balita</h1>
+                    <p class="page-subtitle">Lihat data balita terdaftar</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Balita</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama Balita</th>
+                                    <th>Tanggal Lahir</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>Nama Ibu</th>
+                                    <th>No. WA</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bidanBalitaList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Ibu Hamil Section (Read Only) -->
+            <section class="content-section" id="bidan-ibu-hamil">
+                <div class="page-header">
+                    <h1 class="page-title">Data Ibu Hamil</h1>
+                    <p class="page-subtitle">Lihat data ibu hamil terdaftar</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Ibu Hamil</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama Ibu</th>
+                                    <th>Umur</th>
+                                    <th>Usia Kehamilan (minggu)</th>
+                                    <th>No. WA</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bidanIbuHamilList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Validasi Section -->
+            <section class="content-section" id="bidan-validasi">
+                <div class="page-header">
+                    <h1 class="page-title">Validasi Imunisasi</h1>
+                    <p class="page-subtitle">Validasi data imunisasi yang dilakukan kader</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Data Imunisasi Menunggu Validasi</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Balita</th>
+                                    <th>Jenis Imunisasi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bidanImunisasiList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Laporan Section -->
+            <section class="content-section" id="bidan-laporan">
+                <div class="page-header">
+                    <h1 class="page-title">Laporan Posyandu</h1>
+                    <p class="page-subtitle">Lihat dan validasi laporan kegiatan</p>
+                </div>
+                
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Laporan</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bulan</th>
+                                    <th>Tahun</th>
+                                    <th>Status Validasi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bidanLaporanList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
